@@ -11,7 +11,7 @@ export const agentCardSkillSchema = z.object({
   name: z.string(),
   description: z.string(),
   tags: z.array(z.string()),
-  inputSchema: z.record(z.unknown()),
+  inputSchema: z.record(z.string(), z.unknown()),
 });
 
 export const agentCardSchema = z.object({
@@ -38,7 +38,7 @@ export const a2aTaskSchema = z.object({
   id: z.string(),
   status: taskStatusSchema,
   skill: z.string(),
-  input: z.record(z.unknown()),
+  input: z.record(z.string(), z.unknown()),
   output: z.unknown().optional(),
   error: z.string().optional(),
   createdAt: z.string(),

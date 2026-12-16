@@ -25,6 +25,13 @@ git clone https://github.com/TAG-IT-NETWORK/tagit-sdk.git
 cd tagit-sdk && npm install && npm run build
 ```
 
+### Upgrading SDK validators to Zod 4
+
+The SDK and its `/a2a` entry point export Zod 4 schemas. If you handle
+`safeParse` failures, read `result.error.issues` instead of `result.error.errors`.
+Consumers that compose these schemas with Zod 3 types should review the
+[Zod migration guide](https://zod.dev/v4/changelog) before upgrading.
+
 ## Quick Start
 
 ```typescript
